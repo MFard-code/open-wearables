@@ -31,40 +31,40 @@ from .webhooks import router as providers_webhooks_router
 
 v1_router = APIRouter()
 
-# --- External: 3rd party integration endpoints ---
-v1_router.include_router(users_router, tags=["External: Users"])
-v1_router.include_router(connections_router, tags=["External: Connections"])
-v1_router.include_router(summaries_router, tags=["External: Summaries"])
-v1_router.include_router(timeseries_router, tags=["External: Timeseries"])
-v1_router.include_router(events_router, tags=["External: Events"])
-v1_router.include_router(health_scores_router, tags=["External: Health Scores"])
+# --- External - 3rd party integration endpoints ---
+v1_router.include_router(users_router, tags=["External - Users"])
+v1_router.include_router(connections_router, tags=["External - Connections"])
+v1_router.include_router(summaries_router, tags=["External - Summaries"])
+v1_router.include_router(timeseries_router, tags=["External - Timeseries"])
+v1_router.include_router(events_router, tags=["External - Events"])
+v1_router.include_router(health_scores_router, tags=["External - Health Scores"])
 v1_router.include_router(oauth_router, prefix="/oauth")
-v1_router.include_router(sync_data_router, prefix="/providers", tags=["External: Data Sync"])
-v1_router.include_router(vendor_workouts_router, prefix="/providers", tags=["External: Workouts"])
-v1_router.include_router(import_xml_router, tags=["External: Apple Health Import"])
-v1_router.include_router(sdk_sync_router, tags=["External: Mobile SDK"])
-v1_router.include_router(sdk_token_router, tags=["External: Mobile SDK"])
-v1_router.include_router(user_invitation_code_router, tags=["External: Mobile SDK"])
-v1_router.include_router(token_router, tags=["External: Token"])
-v1_router.include_router(data_sources_router, tags=["External: Data Sources"])
+v1_router.include_router(sync_data_router, prefix="/providers", tags=["External - Data Sync"])
+v1_router.include_router(vendor_workouts_router, prefix="/providers", tags=["External - Workouts"])
+v1_router.include_router(import_xml_router, tags=["External - Apple Health Import"])
+v1_router.include_router(sdk_sync_router, tags=["External - Mobile SDK"])
+v1_router.include_router(sdk_token_router, tags=["External - Mobile SDK"])
+v1_router.include_router(user_invitation_code_router, tags=["External - Mobile SDK"])
+v1_router.include_router(token_router, tags=["External - Token"])
+v1_router.include_router(data_sources_router, tags=["External - Data Sources"])
 
-# --- Internal: dashboard endpoints ---
-v1_router.include_router(auth_router, prefix="/auth", tags=["Internal: Auth"])
-v1_router.include_router(developers_router, prefix="/developers", tags=["Internal: Developers"])
-v1_router.include_router(invitations_router, prefix="/invitations", tags=["Internal: Invitations"])
-v1_router.include_router(api_keys_router, prefix="/developer", tags=["Internal: API Keys"])
-v1_router.include_router(applications_router, tags=["Internal: Applications"])
-v1_router.include_router(dashboard_router, prefix="/dashboard", tags=["Internal: Dashboard"])
-v1_router.include_router(archival_router, tags=["Internal: Data Lifecycle"])
-v1_router.include_router(priorities_router, tags=["Internal: Priorities"])
+# --- Internal - dashboard endpoints ---
+v1_router.include_router(auth_router, prefix="/auth", tags=["Internal - Auth"])
+v1_router.include_router(developers_router, prefix="/developers", tags=["Internal - Developers"])
+v1_router.include_router(invitations_router, prefix="/invitations", tags=["Internal - Invitations"])
+v1_router.include_router(api_keys_router, prefix="/developer", tags=["Internal - API Keys"])
+v1_router.include_router(applications_router, tags=["Internal - Applications"])
+v1_router.include_router(dashboard_router, prefix="/dashboard", tags=["Internal - Dashboard"])
+v1_router.include_router(archival_router, tags=["Internal - Data Lifecycle"])
+v1_router.include_router(priorities_router, tags=["Internal - Priorities"])
 
-# --- System: provider webhooks and debug ---
-v1_router.include_router(oura_webhooks_router, prefix="/oura/webhooks", tags=["System: Oura Webhooks"])
-v1_router.include_router(strava_webhooks_router, prefix="/strava/webhooks", tags=["System: Strava Webhooks"])
+# --- System - provider webhooks and debug ---
+v1_router.include_router(oura_webhooks_router, prefix="/oura/webhooks", tags=["System - Oura Webhooks"])
+v1_router.include_router(strava_webhooks_router, prefix="/strava/webhooks", tags=["System - Strava Webhooks"])
 v1_router.include_router(
-    providers_webhooks_router, prefix="/providers/{provider}/webhooks", tags=["System: Provider Webhooks"]
+    providers_webhooks_router, prefix="/providers/{provider}/webhooks", tags=["System - Provider Webhooks"]
 )
-v1_router.include_router(deprecated_webhooks_router, tags=["System: Provider Webhooks (Deprecated)"], deprecated=True)
-v1_router.include_router(suunto_debug_router, prefix="/debug", tags=["System: Debug"])
+v1_router.include_router(deprecated_webhooks_router, tags=["System - Provider Webhooks (Deprecated)"], deprecated=True)
+v1_router.include_router(suunto_debug_router, prefix="/debug", tags=["System - Debug"])
 
 __all__ = ["v1_router"]
