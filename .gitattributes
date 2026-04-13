@@ -1,0 +1,2 @@
+# Enforce LF for shell scripts regardless of OS
+*.sh text eol=lf

@@ -12,6 +12,7 @@ FROM python:3.13-slim AS builder
 
     COPY uv.lock pyproject.toml ./
     COPY . .
+    RUN find scripts -name "*.sh" -exec chmod +x {} +
 
     ENV VIRTUAL_ENV=/opt/venv
     RUN uv venv $VIRTUAL_ENV
